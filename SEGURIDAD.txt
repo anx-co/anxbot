@@ -1,0 +1,77 @@
+¿ES SEGURO ESTE BOT?
+
+Sí, no es un virus. Todo lo que trae el zip son archivos de texto con
+código, así que puedes abrirlos y leer lo que hacen.
+
+
+Qué hace
+
+- Se conecta a tu WhatsApp como dispositivo vinculado, igual que
+  WhatsApp Web.
+- Responde solo cuando alguien manda un comando (#s, #s+a, #toimg,
+  #tomp4, #recortar, #s-name y los del dueño). Nunca manda mensajes
+  por su cuenta ni publica estados.
+- Los comandos del dueño (#grupos, #privado, #listagrupos, #permitir y
+  #quitar) solo funcionan con tu número personal. Si otra persona los
+  manda, el bot no le contesta.
+- Convierte en stickers las fotos y videos que le mandan, y borra solo
+  los archivos temporales.
+
+
+Qué no hace
+
+- No manda tus datos, fotos ni mensajes a otros servidores.
+- No lee tus contactos ni los archivos del teléfono.
+- No pide contraseñas ni datos de pago.
+
+
+A qué se conecta
+
+- Al instalarse, descarga lo que necesita de Termux (pkg) y de npm, que
+  son los sitios oficiales.
+- yt-dlp e instaloader no vienen con el bot. Si quieres stickers desde
+  links, los instalas tú con pkg o pip, desde sus sitios oficiales.
+- Cuando arranca, consulta en GitHub cuál es la versión actual de
+  WhatsApp Web. Después solo habla con WhatsApp.
+- Al iniciarlo, revisa en GitHub si hay una versión nueva del bot. Solo
+  la descarga si tú aceptas.
+- Si alguien usa #s <link>, el bot baja ese video del sitio del link
+  (TikTok, Facebook, X, YouTube o Pinterest con yt-dlp; Instagram con
+  instaloader). Solo baja videos públicos y no pide tu cuenta de
+  ninguno de esos sitios. Las fotos de Pinterest las baja el bot
+  directo de los servidores de imágenes de Pinterest.
+  Otros sitios no están permitidos.
+
+
+Dónde quedan tus datos
+
+Tu sesión de WhatsApp se guarda en la carpeta baileys_auth_info de tu
+teléfono y no se sube a ningún lado. Para borrarla, cierra el bot y
+borra esa carpeta. También puedes cerrar la sesión desde WhatsApp, en
+Dispositivos vinculados.
+
+Tu número de dueño se guarda en config/owners.json, y lo que eliges con
+#grupos, #privado y #permitir se guarda en config/settings.json. Los
+dos archivos se quedan en tu teléfono.
+
+
+Cosas a tener en cuenta
+
+- WhatsApp no permite oficialmente bots en cuentas normales, así que
+  hay un riesgo pequeño de que bloqueen el número. Si te preocupa, usa
+  un número que no sea el principal.
+- Lo mejor es que el bot lo uses solo tú o un grupo pequeño. Mientras
+  menos gente mande comandos, menos riesgo hay. Con "#privado off" el
+  bot deja de responder en chats privados, y con "#permitir" puedes
+  dejarlo solo en los grupos que elijas.
+- Escribe bien tu número de dueño. La persona que tenga ese número
+  puede usar el bot sin límites y manejar sus comandos.
+- Publicar el número del bot es un riesgo. Si mucha gente le escribe,
+  el bot manda muchos mensajes seguidos, y WhatsApp puede tomarlo como
+  spam y bloquear el número. Si además algunas personas lo reportan,
+  el bloqueo es más probable. Por eso, si lo vas a publicar, usa un
+  número aparte que no te importe perder.
+- Descarga el bot solo de quien lo creó. Si alguien te pasa una copia
+  modificada, ya no se puede asegurar que sea igual.
+- Nunca compartas la carpeta baileys_auth_info: con ella alguien podría
+  entrar a tu WhatsApp.

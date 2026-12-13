@@ -1,0 +1,198 @@
+BOT DE STICKERS PARA TERMUX
+
+Qué hace el bot:
+  #s+a                       convierte un video en sticker con sonido
+  #s                         convierte una foto o video en sticker
+                             (también sirve #sticker o #stiker)
+  #s "hola"                  hace el sticker con el texto "hola" abajo
+  #toimg                     convierte un sticker en imagen
+  #tomp4                     convierte un sticker animado en video
+  #recortar [barras|blur]    deja un video en 1:1 (recorta los lados,
+                             barras negras o fondo difuminado)
+  #s-name "paquete" "autor"  le cambia el nombre y el autor a un sticker
+  #grupos on / #grupos off   (solo el dueño) deja que el bot funcione
+                             o no en grupos
+  #privado on / #privado off (solo el dueño) deja que el bot funcione
+                             o no en chats privados
+  #listagrupos               (solo el dueño) muestra los grupos del bot
+  #permitir <número>         (solo el dueño) el bot solo funciona en los
+                             grupos que permitas
+  #quitar <número>           (solo el dueño) quita un grupo de los
+                             permitidos
+
+Envía la foto o el video con el comando escrito, o responde a un mensaje
+con el comando.
+
+
+FUNCIONES NUEVAS (BotStickers Plus v2.7)
+
+  Descargas
+  #play <canción o link>     audio mp3 de YouTube (#musica, #ytmp3)
+  #video <nombre o link>     video mp4 (#ytmp4)
+  #mp3 <link>                una canción a MP3 (#album #playlist #podcast)
+  #mp3 <link> all            álbum, playlist o podcast completo en MP3
+                             (máx. 30; "all 50" para más, hasta 60). Sirve con YouTube,
+                             YouTube Music, SoundCloud, Bandcamp y Spotify (Spotify se busca en YouTube).
+  #dl <link>                 TikTok, Instagram, Facebook, X, Pinterest,
+                             YouTube (#tiktok #ig #fb #twitter #pinterest)
+
+  Recopilar stickers de un grupo (solo admins del grupo y dueños)
+  #rstikers                  activa la recopilación y revisa el chat: guarda los stickers (con y
+                             sin audio) que el bot ya había visto en el grupo, aunque se hayan mandado
+                             antes, más lo que WhatsApp entregue del historial. Compara el CONTENIDO:
+                             si es la misma imagen (aunque cambie el nombre del paquete o el autor, o
+                             el archivo) no se repite. Un sticker con audio y el mismo sin audio sí se
+                             guardan los dos. Los stickers vencidos en WhatsApp ya no se pueden bajar.
+  #rstikers lista            cuántos stickers hay y cuántos paquetes (60 por paquete)
+  #rstikers enviar n         manda el paquete n como PAQUETE DE STICKERS de WhatsApp (la tarjeta
+                             "Ver paquete de stickers": quien la recibe lo guarda y lo puede reenviar)
+  #rstikers enviar todos     manda todos los paquetes
+  #rstikers enviar 1 573001234567   manda el paquete 1 a ese número
+  #rstikers zip [n|todos]    respaldo: manda el paquete como archivo ZIP
+  #rstikers sueltos n        manda los stickers del paquete uno por uno
+  #rstikers off              deja de recopilar     #rstikers borrar (dueño) borra lo guardado
+  Los stickers con audio van sin audio dentro de un paquete de WhatsApp (el paquete no lleva audio).
+  Se guardan en la carpeta stickerpacks/. WhatsApp no deja leer el historial completo de un
+  grupo: el bot siempre guarda lo que se manda desde que se activa, y el historial anterior solo
+  lo recupera si WhatsApp lo entrega (el celular principal debe estar en línea).
+
+  FUNCIONES EXPERIMENTALES (usan servicios gratis de internet; pueden fallar)
+  #clima <ciudad>            clima actual y próximos 3 días
+  #traducir <idioma> <texto> traduce (#traducir en hola; o responde a un mensaje con #traducir en)
+  #wiki <tema>               resumen de Wikipedia
+  #ia <pregunta>             asistente de IA
+  #calc <operación>          calculadora segura (#calc 12*(3+4), sqrt, pi, ^, %)
+  #qr <texto o link>         crea un código QR
+  #acortar <link>            acorta un enlace
+  #recordar <tiempo> <texto> recordatorio (#recordar 30m sacar la pizza; s, m, h, d; máx. 30 días)
+  #recordatorios             tus recordatorios        #recordar borrar <n>
+  #encuesta P | op1 | op2    crea una encuesta
+  #sorteo [n]                sortea entre los miembros del grupo
+  #elegir a, b, c   #dado [caras]   #moneda
+  #bienvenida on/off         saluda a quien entra y se despide de quien sale (admins);
+                             #bienvenida texto Hola @user, bienvenido a {grupo}
+
+  Stickers (#s y #s+a)
+  Aceptan videos de hasta 30MB y de varios minutos: el sticker se hace con el inicio.
+  Si el video pesa más de 30MB se usan solo los primeros 30MB (puede fallar si el
+  video guarda su información al final). Las imágenes de más de 30MB se rechazan.
+  Links de otros sitios: hasta 5 minutos (se baja solo el inicio).
+
+  Imágenes
+  #imagen <descripción>      crea una imagen con IA a partir de texto
+                             (#imagen vertical ... / #imagen horizontal ...)
+  #img <búsqueda>            busca y manda imágenes (#img 3 gatos)
+
+  Audios
+  #tts <texto>               texto a nota de voz (#tts -en hello)
+  #tomp3                     responde a un audio o video: lo pasa a mp3
+  #toptt                     responde a un audio o video: nota de voz
+
+  Admin de grupo (admins del grupo; el bot debe ser admin)
+  #kick  #add  #promote  #demote  #link  #revoke  #tagall  #hidetag
+  #grupo abrir / #grupo cerrar  #setnombre  #setdesc  #eliminar  #infogrupo
+
+  Solo el dueño
+  #listgrupos                grupos donde está el bot, con su ID de 4 dígitos
+  #aviso <ID> <mensaje>      comunicado a un grupo (#aviso todos <mensaje>)
+  #actividad-on / -off <ID>  en qué grupos funciona el bot (también "todos")
+  .tx <mensaje>              envía el mensaje a TODOS los grupos activos
+                             (también: responde a un mensaje con .tx, o
+                             manda una foto/video con ".tx pie de foto")
+
+  #menu                      muestra todos los comandos
+  #top                       quién ha usado más el bot (#top 20, #top comandos)
+  #rendimiento               CPU, RAM, temperatura y acciones hechas
+  #subbot <tu número>        (por privado) vincula TU WhatsApp como bot con código
+  #subbot qr                 lo mismo escaneando un QR
+  #subbot salir              quita tu subbot
+                             Los subbots corren dentro de este mismo programa: si el
+                             equipo donde corre el bot se apaga, se apagan también.
+                             Para que sigan sin tu PC, deja el bot en un servidor o
+                             celular encendido 24/7.
+  #antilink on / off         borra enlaces; 2 advertencias y a la 3.ª expulsa
+                             (no aplica a admins ni dueños; el bot debe ser admin)
+
+  Control del bot (solo dueño)
+  #subbots / #delsubbot <núm> lista y elimina subbots (máximo 5)
+  #actualizar                carga los últimos cambios de los comandos sin
+                             perder la conexión (si cambiaste index.js o
+                             utils/, usa #reiniciar)
+  #reiniciar                 cierra y vuelve a abrir el bot (sin vincular otra vez)
+  #detener                   apaga el bot (no se abre solo)
+
+  Conexión
+  Si se pierde el internet o la conexión, el bot reintenta cada 5 s hasta
+  volver. start.sh e iniciar.bat instalan lo necesario la primera vez.
+
+Este bot NO busca ni pide actualizaciones: las haces tú.
+Al arrancar NO procesa los mensajes que llegaron con el bot apagado: solo responde a lo nuevo.
+Para YouTube se necesita yt-dlp (start.sh lo instala solo en Termux).
+
+
+CÓMO INSTALARLO
+
+1. Instala Termux desde F-Droid o GitHub:
+     https://f-droid.org/packages/com.termux/
+     https://github.com/termux/termux-app/releases
+   En GitHub, descarga el archivo que termina en "universal.apk".
+   Si no puedes, usa la Play Store como última opción, aunque a veces
+   da errores al instalar paquetes:
+     https://play.google.com/store/apps/details?id=com.termux
+
+2. Copia el archivo botstickers-plus.zip a la carpeta Descargas
+   del teléfono.
+
+3. Abre Termux, copia y pega esta línea:
+
+     pkg update -y && pkg install -y unzip && termux-setup-storage && cd ~ && unzip /sdcard/Download/botstickers-plus.zip -d botstickers-plus && cd botstickers-plus && bash start.sh
+
+   termux-setup-storage pide permiso para ver tus archivos: acepta.
+   La primera vez, start.sh descarga todo lo que el bot necesita.
+   Tarda unos minutos.
+
+4. Te pregunta cómo vincular el bot. Escribe 1 o 2:
+
+   1 = Con código
+     Escribe el número de WhatsApp que va a ser el bot, con código de
+     país, por ejemplo: +502 1234 5678
+     Aparece un código de 8 caracteres.
+     En el teléfono que tiene ese WhatsApp, ve a:
+       Dispositivos vinculados > Vincular un dispositivo >
+       Vincular con el número de teléfono
+     y escribe el código.
+
+   2 = Con QR
+     Aparece un QR en Termux. Escanéalo desde otro teléfono que tenga
+     el WhatsApp del bot, en Dispositivos vinculados > Vincular un
+     dispositivo.
+
+5. Te pide tu número personal. Desde ese número puedes hacer stickers
+   sin límite. Si no quieres, déjalo vacío y presiona Enter.
+
+Listo. El bot ya responde los comandos.
+
+
+CÓMO VOLVER A INICIARLO
+
+Abre Termux y escribe:
+
+     cd ~/botstickers && bash start.sh
+
+No vuelve a descargar nada ni a pedir el código.
+
+
+COSAS QUE DEBES SABER
+
+- Para apagar el bot, presiona Ctrl+C en Termux.
+- Si cierras Termux desde las apps recientes, el bot se apaga.
+- Para que Android no lo apague solo, ve a Ajustes > Apps > Termux >
+  Batería y elige "Sin restricciones".
+- No uses el mismo número de bot en dos teléfonos o computadoras a la vez.
+- También puedes usar los comandos desde el mismo número del bot, por
+  ejemplo en el chat "Mensajes a mí mismo".
+- Para cambiar tu número personal, edita el archivo config/owners.json.
+- Si le pasas el bot a alguien, no le pases la carpeta baileys_auth_info
+  ni el archivo config/owners.json. Ahí está tu sesión de WhatsApp.
+- Antes de usarlo, lee SEGURIDAD.txt. Ahí explica qué hace el bot con
+  tus datos y qué riesgos hay, sobre todo si haces público el número.
